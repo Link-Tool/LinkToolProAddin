@@ -1,0 +1,136 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="ClearButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                    BorderBrush="Transparent" BorderThickness="0" CornerRadius="0" Padding=" 2"
+                    SnapsToDevicePixels="True" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <TextBlock x:Name="icon"
+                           FontFamily="Segoe MDL2 Assets"
+                           FontSize="16"
+                           Text="&#xE74D;"  
+                           Foreground="Gray"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="Gray"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="border" Property="CornerRadius" Value="2"/>
+                            <Setter TargetName="icon" Property="Foreground" Value="Gray"/>
+                        </Trigger>
+
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="LightGray"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="Gray"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="border" Property="CornerRadius" Value="2"/>
+                            <Setter TargetName="icon" Property="Foreground" Value="Gray"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TopButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                        BorderBrush="Transparent" BorderThickness="0" CornerRadius="0" Padding="2"
+                        SnapsToDevicePixels="True" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <TextBlock x:Name="icon"
+                               FontFamily="Segoe MDL2 Assets"
+                               FontSize="16"
+                               Text="&#xE70E;"  
+                               Foreground="Gray"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="Gray"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="border" Property="CornerRadius" Value="2"/>
+                            <Setter TargetName="icon" Property="Foreground" Value="Gray"/>
+                        </Trigger>
+
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="LightGray"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="Gray"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="border" Property="CornerRadius" Value="2"/>
+                            <Setter TargetName="icon" Property="Foreground" Value="Gray"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BottomButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="Width" Value="24"/>
+        <Setter Property="Height" Value="24"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}"
+                        BorderBrush="Transparent" BorderThickness="0" CornerRadius="0" Padding="2"
+                        SnapsToDevicePixels="True" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <TextBlock x:Name="icon"
+                               FontFamily="Segoe MDL2 Assets"
+                               FontSize="16"
+                               Text="&#xE70D;"  
+                               Foreground="Gray"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="BorderBrush" Value="Gray"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="border" Property="CornerRadius" Value="2"/>
+                            <Setter TargetName="icon" Property="Foreground" Value="Gray"/>
+                        </Trigger>
+
+                        <Trigger Property="IsPressed"  Value="True">
+                            <Setter TargetName="border" Property="Background" Value="LightGray"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="Gray"/>
+                            <Setter TargetName="border" Property="BorderThickness" Value="1"/>
+                            <Setter TargetName="border" Property="CornerRadius" Value="2"/>
+                            <Setter TargetName="icon" Property="Foreground" Value="Gray"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+</ResourceDictionary>

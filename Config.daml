@@ -1,0 +1,62 @@
+﻿<ArcGIS defaultAssembly="LinkToolAddin.dll" defaultNamespace="LinkToolAddin" xmlns="http://schemas.esri.com/DADF/Registry" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/Users/PeterZhong/AppData/Local/Programs/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
+  <AddInInfo id="{83a7ae08-d01c-4fe8-9a49-8caa5089619b}" version="1.0" desktopVersion="3.4.55405" product="ArcGISPro">
+    <Name>LinkTool（灵图）</Name>
+    <Description>LinkTool（灵图）与ArcGIS Pro集成，基于MCP技术融合LLM，为您带来更智能化的GIS工作流实现。</Description>
+    <Image>Images\AddinDesktop32.png</Image>
+    <Author>PeterZhong</Author>
+    <Company>华南农业大学</Company>
+    <Date>4/27/2025 10:30:14 AM</Date>
+    <Subject>Framework</Subject>
+    <!-- Note subject can be one or more of these topics:
+                    Content, Framework, Editing, Geodatabase, Geometry, Geoprocessing, Layouts, Map Authoring, Map Exploration -->
+  </AddInInfo>
+  <modules>
+    <insertModule id="LinkToolAddin_Module" className="LinkToolModule" autoLoad="false" caption="LinkTool">
+      <!-- uncomment to have the control hosted on a separate tab-->
+      <tabs>
+        <tab id="LinkToolAddin_Tab1" caption="LinkTool">
+          <group refID="CoreGroup" />
+          <group refID="PreferenceGroup" />
+        </tab>
+      </tabs>
+      <groups>
+        <!-- comment this out if you have no controls on the Addin tab to avoid
+              an empty group-->
+        <group id="CoreGroup" caption="核心功能" appearsOnAddInTab="false">
+          <button refID="DialogDockpane_ShowButton" size="large" />
+          <button refID="Version_Button" size="large" />
+          <button refID="LinkToolAddin_ui_dockpane_TestDockpane_ShowButton" size="large" />
+          <button refID="LinkToolAddin_ui_mcp_McpConfigWindow" size="large" />
+        </group>
+        <group id="PreferenceGroup" caption="设置项" appearsOnAddInTab="false">
+          <button refID="Preference_Button" size="large" />
+        </group>
+      </groups>
+      <controls>
+        <button id="Version_Button" caption="版本信息" className="VersionButton" loadOnClick="true" smallImage="GenericButtonBlue16" largeImage="GenericButtonBlue32">
+          <tooltip heading="版本信息">点击查看LinkTool插件版本号<disabledText /></tooltip>
+        </button>
+        <button id="Preference_Button" caption="偏好设置" className="LinkToolAddin.ui.preference.ShowProWindow1" loadOnClick="true" smallImage="GenericButtonPurple16" largeImage="GenericButtonPurple32">
+          <tooltip heading="偏好设置">大模型相关参数设置<disabledText /></tooltip>
+        </button>
+        <button id="DialogDockpane_ShowButton" caption="对话面板" className="LinkToolAddin.ui.dockpane.DialogDockpane_ShowButton" loadOnClick="true" smallImage="GenericButtonPurple16" largeImage="GenericButtonPurple32">
+          <tooltip heading="对话面板">打开AI对话面板<disabledText /></tooltip>
+        </button>
+        <button id="LinkToolAddin_ui_dockpane_TestDockpane_ShowButton" caption="测试面板" className="LinkToolAddin.ui.dockpane.TestDockpane_ShowButton" loadOnClick="true" smallImage="GenericButtonPurple16" largeImage="GenericButtonPurple32">
+          <tooltip heading="测试面板">打开测试面板<disabledText /></tooltip>
+        </button>
+        <button id="LinkToolAddin_ui_mcp_McpConfigWindow" caption="McpConfigWindow" className="LinkToolAddin.ui.mcp.ShowMcpConfigWindow" loadOnClick="true" smallImage="GenericButtonPurple16" largeImage="GenericButtonPurple32">
+          <tooltip heading="Tooltip Heading">Tooltip text<disabledText /></tooltip>
+        </button>
+      </controls>
+      <dockPanes>
+        <dockPane id="DialogDockpane" caption="LinkTool" className="LinkToolAddin.ui.dockpane.DialogDockpaneViewModel" dock="group" dockWith="esri_core_projectDockPane">
+          <content className="LinkToolAddin.ui.dockpane.DialogDockpaneView" />
+        </dockPane>
+        <dockPane id="LinkToolAddin_ui_dockpane_TestDockpane" caption="TestDockpane" className="LinkToolAddin.ui.dockpane.TestDockpaneViewModel" dock="group" dockWith="esri_core_projectDockPane">
+          <content className="LinkToolAddin.ui.dockpane.TestDockpaneView" />
+        </dockPane>
+      </dockPanes>
+    </insertModule>
+  </modules>
+</ArcGIS>

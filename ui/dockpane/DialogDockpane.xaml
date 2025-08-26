@@ -1,0 +1,226 @@
+﻿<UserControl x:Class="LinkToolAddin.ui.dockpane.DialogDockpaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"   
+             xmlns:ui="clr-namespace:LinkToolAddin.ui.dockpane"
+             xmlns:extensions="clr-namespace:ArcGIS.Desktop.Extensions;assembly=ArcGIS.Desktop.Extensions"
+             xmlns:controls="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             mc:Ignorable="d" 
+             d:DesignHeight="650" d:DesignWidth="300"
+             d:DataContext="{Binding Path=ui.DialogDockpaneViewModel}"
+             Loaded="UserControl_Loaded">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/LinkToolAddin;component/ui/dockpane/ButtonStyle.xaml"/>
+                <ResourceDictionary Source="/LinkToolAddin;component/ui/dockpane/ComboBoxStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <ui:NegativeDoubleConverter x:Key="NegativeDoubleConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="12,12,12,2">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="24"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+        <!-- <Button Grid.Row="0" Content="Test" Name="TestButton" Click="TestButton_OnClick"></Button> -->
+        <!-- <TextBlock Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="LinkTool"/> -->
+        
+        <ScrollViewer Grid.Row="0" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" Name="ScrollViewer">
+            <StackPanel Name="ChatHistoryStackPanel"></StackPanel>
+        </ScrollViewer>
+        
+        <TextBlock Grid.Row="1" VerticalAlignment="Center" Name="StatusTextBlock" Text=""/>
+
+        <Border Name="ChatBorder"   
+                Grid.Row="2" 
+                Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"  
+                BorderBrush="Black"
+                BorderThickness="1" 
+                CornerRadius="7">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="40"/>
+                </Grid.RowDefinitions>
+                <TextBox Grid.Row="0"
+                         Name="QuestionTextbox" 
+                         Text="" 
+                         TextWrapping="Wrap" 
+                         AcceptsReturn="True" 
+                         AcceptsTab="True"
+                         VerticalScrollBarVisibility="Auto" 
+                         Padding="5"
+                         Margin="5"
+                         MinLines="3"
+                         MaxLines="10"
+                         MinHeight="60"
+                         MaxHeight="200"
+                         VerticalAlignment="Top"
+                         BorderThickness="0"
+                         PreviewKeyDown="QuestionTextbox_OnPreviewKeyDown"
+                         ToolTip="在此输入您的问题，按Enter发送，Shift+Enter换行">
+                </TextBox>
+
+                <Grid Grid.Row="1" HorizontalAlignment="Stretch" Margin="7">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="72"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="清除" Name="ClearButton" Click="ClearButton_OnClick" ToolTip="清除" Style="{StaticResource ClearButtonStyle}"></Button>
+                        <Button Grid.Column="1" Content="顶部" Name="TopButton" Click="TopButton_OnClick"  ToolTip="顶部" Style="{StaticResource TopButtonStyle}"></Button>
+                        <Button Grid.Column="2" Content="底部" Name="BottomButton" Click="BottomButton_OnClick" ToolTip="底部" Style="{StaticResource BottomButtonStyle}"></Button>
+                        <ComboBox Grid.Column="3" 
+                              Name="ModelComboBox" 
+                              HorizontalAlignment="Left"
+                              Width="24"
+                              Height="24"
+                              SelectionChanged="ModelComboBox_OnSelectionChanged" 
+                              ToolTip="选择模型"
+                              IsEditable="True"
+                              StaysOpenOnEdit="True"
+                              MaxDropDownHeight="400">
+
+                            <ComboBox.Template>
+                                <ControlTemplate TargetType="ComboBox">
+                                    <Grid>
+                                        <ToggleButton x:Name="ToggleButton"
+                                                      Background="Transparent"
+                                                      Style="{StaticResource ComboBoxToggleButtonStyle}"
+                                                      Focusable="false"
+                                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                                      ClickMode="Press"
+                                                      Width="{TemplateBinding Width}"
+                                                      >
+                                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" 
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" 
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" 
+                                              Margin="3" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                        </ToggleButton>
+                                        <Popup x:Name="Popup"
+                                               Placement="Top"
+                                               PlacementTarget="{Binding ElementName=ChatBorder}"
+                                               AllowsTransparency="True"
+                                               Focusable="False"
+                                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                                               PopupAnimation="Slide"
+                                               StaysOpen="False"
+                                               VerticalOffset="0">
+                                            <Border Background="White"
+                                                    BorderBrush="Gray" 
+                                                    BorderThickness="1" 
+                                                    SnapsToDevicePixels="True"
+                                                    CornerRadius="5"
+                                                    Padding="3"
+                                                    Width="{Binding ActualWidth, ElementName=ChatBorder}">
+                                                <ScrollViewer MaxHeight="400" CanContentScroll="True" >
+                                                    <ItemsPresenter />
+                                                </ScrollViewer>
+                                            </Border>
+                                        </Popup>
+                                    </Grid>
+                                </ControlTemplate>
+                            </ComboBox.Template>
+
+                            <ComboBoxItem Content="qwen3-235b-a22b-thinking-2507"/>
+                            <ComboBoxItem Content="qwen3-235b-a22b-instruct-2507" IsSelected="True"/>
+                            <ComboBoxItem Content="deepseek-r1" />
+                            <ComboBoxItem Content="deepseek-v3" />
+                            <Separator></Separator>
+                            <ComboBoxItem Content="grok-3-mini" />
+                            <ComboBoxItem Content="o4-mini" />
+                            <ComboBoxItem Content="claude-3-5-haiku-20241022" />
+                            <ComboBoxItem Content="gemini-2.5-flash-ssvip" />
+                            <Separator></Separator>
+                            <ComboBoxItem Content="moonshotai/Kimi-K2-Instruct"/>
+                            <ComboBoxItem Content="zai-org/GLM-4.5" />
+                            <ComboBoxItem Content="ascend-tribe/pangu-pro-moe" />
+                            <Separator></Separator>
+                            <ComboBoxItem Content="自定义" />
+                        </ComboBox>
+                    </Grid>
+
+
+
+
+                    <Button Grid.Column="2" 
+                            Name="SendButton"
+                            Click="SendButton_OnClick"
+                            Width="72"
+                            Height="24"
+                            HorizontalAlignment="Right"
+                            Background="White"
+                            Padding="4,0"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="border" 
+                                        BorderBrush="#FF81BAF9" 
+                                        BorderThickness="1" 
+                                        Background="{TemplateBinding Background}"
+                                        CornerRadius="2"
+                                        SnapsToDevicePixels="True">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Image Source="/resource/img/linktool.png" Height="16" Width="16" Stretch="Fill" Name="SendButtonIcon"/>
+                                        <TextBlock Text="发送" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="border" Property="Background" Value="#FFBEE6FD"/>
+                                        <Setter TargetName="border" Property="BorderBrush" Value="#FF3C7FB1"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter TargetName="border" Property="Background" Value="#FFC4E5F6"/>
+                                        <Setter TargetName="border" Property="BorderBrush" Value="#FF2C628B"/>
+                                    </Trigger>
+                                    <Trigger Property="IsEnabled" Value="False">
+                                        <Setter TargetName="border" Property="Background" Value="#FFF4F4F4"/>
+                                        <Setter TargetName="border" Property="BorderBrush" Value="#FFADB2B5"/>
+                                        <Setter Property="Foreground" Value="#FF838383"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="4" HorizontalAlignment="Stretch" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="36"/>
+            </Grid.ColumnDefinitions>
+            
+            <ProgressBar x:Name="IndeterminateProgressBar" 
+                 Grid.Column="0" 
+                 Margin="3" 
+                 Height="10" 
+                 IsIndeterminate="True"
+                 Visibility="Hidden"/>
+
+            <!--<Button Grid.Column="1" Name="StopButton" Content="停止" Click="StopButton_OnClick" Width="36"  Image./>-->
+            <Button Grid.Column="1" Height="24" Width="24" Background="Transparent" BorderBrush="Transparent" Padding="0" HorizontalAlignment="Center" VerticalAlignment="Center" Name="StopButton" Click="StopButton_OnClick" Visibility="Hidden">
+                <Image Source="/LinkToolAddin;component/resource/img/linktool.png" Height="20" Width="20" Margin="0,0,0,4" Stretch="Fill" Name="StopButtonIcon"/>
+            </Button>
+        </Grid>
+        
+    </Grid>
+
+</UserControl>
